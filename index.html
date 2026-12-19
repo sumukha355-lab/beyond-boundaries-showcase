@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="Beyond Boundaries, a two-minute cinematic journey of innovation by Sumukh.">
+<link rel="icon" href="data:,"><title>Beyond Boundaries — Sumukh</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f2cb99;--muted:#abb6c5}
+body{margin:0;color:#f5f5f3;background:radial-gradient(ellipse at 50% 18%,#1b2a3b 0,transparent 63%),#080b10;font:16px/1.6 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{width:min(1160px,92vw);margin:auto;padding:clamp(24px,5vh,64px) 0 32px}
+header{text-align:center;margin:0 auto clamp(22px,4vh,44px)}
+.overline{display:flex;align-items:center;justify-content:center;gap:16px;color:var(--gold);text-transform:uppercase;font-size:11px;letter-spacing:.28em;font-weight:600}
+.overline:before,.overline:after{content:"";width:44px;height:1px;background:#f2cb9970}
+h1{font:400 clamp(34px,6.3vw,88px)/1.12 Georgia,serif;letter-spacing:-.045em;margin:12px 0 6px}
+p{margin:0;color:var(--muted)}
+header p{font-size:clamp(14px,1.55vw,20px);letter-spacing:.07em}
+#stage{isolation:isolate;position:relative;background:black;aspect-ratio:16/7;overflow:hidden;box-shadow:0 25px 80px #0009,0 0 0 1px #bedaff26;animation:arrive .9s ease both}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+#stage:fullscreen{width:100%;height:100%;aspect-ratio:auto}
+#stage:fullscreen video{object-fit:contain}
+button{background:none;border:0;color:white;cursor:pointer;padding:0;display:grid;place-items:center;min-width:40px;height:44px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+button:hover{color:var(--gold)}
+svg{fill:currentColor;width:21px;height:21px}
+#big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:#09121fab;border:1px solid #ffffffb8;backdrop-filter:blur(9px);transition:background .2s}
+#big:hover{background:#101c2f}
+#big svg{width:31px;height:31px;margin-left:4px}
+#controls{position:absolute;bottom:0;left:0;width:100%;padding:38px 2% 7px;display:flex;align-items:center;gap:8px;background:linear-gradient(transparent,#000c);transition:opacity .3s}
+#stage.sleep #controls:not(:focus-within){opacity:0;pointer-events:none}
+input{min-width:0;accent-color:var(--gold);height:20px;cursor:pointer}
+#seek{flex:1}
+#volume{width:8%}
+time{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+[hidden]{display:none!important}
+section{display:flex;gap:5%;justify-content:space-between;align-items:baseline;margin:30px 0 36px}
+section p{max-width:670px;font-size:15px}
+strong{font:400 22px Georgia,serif;color:var(--gold);white-space:nowrap}
+footer{border-top:1px solid #ffffff21;padding-top:18px;color:#9ca6b6;font-size:12px;letter-spacing:.04em}
+@media(max-width:680px){main{width:94vw}section{display:block;margin:20px 3%}section p{margin-top:12px;font-size:14px}#big{width:52px;height:52px}#controls{gap:2px;padding:18px 3px 0}#volume{width:13%}time{font-size:10px}button{min-width:33px}footer{padding-left:3%}#stage:not(:fullscreen){aspect-ratio:16/9}video{object-fit:contain}header p{letter-spacing:.02em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="overline">A film by Sumukh</div><h1>Beyond Boundaries</h1><p>A Cinematic Journey of Innovation</p></header>
+<div id="stage" role="region" aria-label="Film player">
+<video id="movie" playsinline preload="none" poster="poster.jpg" src="film.mp4" controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback aria-label="Beyond Boundaries by Sumukh"></video>
+<button id="big" aria-label="Play film"></button>
+<div id="controls">
+<button id="toggle" aria-label="Play"></button><time id="elapsed">0:00</time>
+<input id="seek" type="range" min="0" max="120" step=".05" value="0" aria-label="Seek">
+<time>2:00</time><button id="sound" aria-label="Mute"></button>
+<input type="range" id="volume" min="0" max="1" step=".01" value=".75" aria-label="Volume">
+<button id="full" aria-label="Full screen"></button>
+</div></div>
+<section><strong>Created by Sumukh</strong><p>From a launchpad at dawn to a sunset crossing, one spacecraft changes course and form. Sumukh created this two-minute film using AI-assisted programming, Blender and cinematic 3D animation.</p></section>
+<footer>© 2026 Sumukh. All rights reserved.</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id),v=get('movie'),stage=get('stage'),big=get('big'),toggle=get('toggle'),seek=get('seek'),sound=get('sound'),volume=get('volume'),full=get('full')
+const paths={Play:'M6 3v18l15-9z',Pause:'M5 4h5v16H5zm9 0h5v16h-5z',Mute:'M3 9h4l6-5v16l-6-5H3zm13-2q6 5 0 10l-1-2q4-3 0-6zm3-4q10 9 0 18l-1-2q8-7 0-14z',Unmute:'M3 9h4l6-5v16l-6-5H3zm12 0 1-1 3 3 3-3 1 1-3 3 3 3-1 1-3-3-3 3-1-1 3-3z',Expand:'M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z',Exit:'M8 3h2v7H3V8h5zm6 0h2v5h5v2h-7zM3 14h7v7H8v-5H3zm11 0h7v2h-5v5h-2z'}
+function icon(b,k,label=k){b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';b.title=label;b.setAttribute('aria-label',label)}
+let timer
+function show(){stage.classList.remove('sleep');clearTimeout(timer);if(!v.paused)timer=setTimeout(()=>stage.classList.add('sleep'),2600)}
+function state(){big.hidden=!v.paused;icon(toggle,v.paused?'Play':'Pause');show()}
+function play(){if(v.paused)v.play().catch(()=>{get('elapsed').textContent='Retry'});else v.pause()}
+function audio(){icon(sound,v.muted||!v.volume?'Unmute':'Mute');volume.value=v.volume;volume.style.opacity=v.muted?".5":"1"}
+stage.oncontextmenu=e=>e.preventDefault()
+stage.onpointermove=stage.onfocusin=show
+v.onplay=v.onpause=v.onended=state
+big.onclick=toggle.onclick=play
+v.onclick=()=>stage.classList.contains('sleep')?show():play()
+v.ontimeupdate=()=>{let t=v.currentTime;seek.value=t;get('elapsed').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+seek.oninput=()=>{v.currentTime=Number(seek.value);show()}
+v.volume=.75;v.onvolumechange=audio
+volume.oninput=()=>{const level=Number(volume.value);v.volume=level;v.muted=false;show()}
+sound.onclick=()=>{if(!v.volume){v.volume=.75;v.muted=false}else v.muted=!v.muted}
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen?stage.requestFullscreen():v.webkitEnterFullscreen?.()
+document.onfullscreenchange=()=>icon(full,document.fullscreenElement?'Exit':'Expand',document.fullscreenElement?'Exit full screen':'Full screen')
+document.onkeydown=e=>{if(e.target.matches('button,input'))return;if(e.key===' '){e.preventDefault();play()}if(e.key==='f')full.click();if(e.key==='m')sound.click()}
+icon(big,'Play','Play film');document.onfullscreenchange();state();audio()
+</script></body></html>
+
